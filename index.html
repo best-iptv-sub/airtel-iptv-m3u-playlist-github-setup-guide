@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airtel IPTV M3U Playlist GitHub Setup Guide — 2026</title>
+  <meta name="description" content="Complete guide to finding and using Airtel IPTV M3U playlists from GitHub. Step-by-step instructions for Indian DTH users. Community scripts, unofficial playlists & legal alternatives.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://best-iptv-sub.github.io/airtel-iptv-m3u-playlist-github-setup-guide/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { manrope: ['Manrope', 'sans-serif'] },
+          colors: { red: { 600: '#ef233c', 700: '#c81d33' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Manrope', sans-serif; }
+    body { background-color: #09090b; }
+    .accent { color: #ef233c; }
+    .btn-primary {
+      background: #ef233c;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.1s;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: #c81d33; transform: translateY(-1px); }
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,0.15);
+      color: white;
+      padding: 13px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: border-color 0.2s, background 0.2s;
+      display: inline-block;
+      text-decoration: none;
+      background: rgba(255,255,255,0.04);
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.08); }
+    .card {
+      background: rgba(24,24,27,0.8);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+    }
+    .gradient-text {
+      background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.6) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-label {
+      display: inline-block;
+      background: rgba(239,35,60,0.1);
+      border: 1px solid rgba(239,35,60,0.25);
+      color: #ef233c;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+    }
+    .faq-item { border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .faq-answer { display: none; }
+    .faq-item.open .faq-answer { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform 0.2s; display: inline-block; }
+    .step-num {
+      width: 44px; height: 44px;
+      background: #ef233c;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 800; color: white; flex-shrink: 0;
+    }
+    .grid-bg {
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+    }
+    .live-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: #ef233c;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(239,35,60,0.4); }
+      50% { opacity: 0.8; box-shadow: 0 0 0 6px rgba(239,35,60,0); }
+    }
+    @media(max-width:768px){
+      .hero-title { font-size: 2.4rem !important; }
+    }
+    .wa-ring{position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:waRing 2s ease-out infinite;}
+    @keyframes waRing{0%{transform:scale(1);opacity:0.6}100%{transform:scale(2.1);opacity:0}}
+    .wa-btn{display:inline-flex;align-items:center;gap:12px;background:#25D366;color:white;padding:16px 36px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;transition:background 0.2s,transform 0.15s;box-shadow:0 4px 24px rgba(37,211,102,0.3);}
+    .wa-btn:hover{background:#1ebe4a;transform:translateY(-2px);box-shadow:0 8px 36px rgba(37,211,102,0.5);}
+  </style>
+</head>
+<body class="text-white antialiased">
+
+<!-- NAV -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-md border-b border-white/5">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+    <div class="flex items-center gap-2">
+      <div class="w-7 h-7 rounded-md bg-red-600 flex items-center justify-center">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2H6v2h12v-2h-2v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg>
+      </div>
+      <span class="font-bold text-lg tracking-tight">Airtel<span class="accent">IPTV</span></span>
+    </div>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+      <a href="#about" class="hover:text-white transition-colors">About</a>
+      <a href="#steps" class="hover:text-white transition-colors">Steps</a>
+      <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+      <a href="#order" class="hover:text-white transition-colors">Premium</a>
+    </nav>
+    <a href="#order" class="btn-primary" style="padding:10px 22px;font-size:14px;">Get Premium IPTV</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex flex-col items-center justify-center pt-28 pb-20 overflow-hidden">
+  <div class="absolute inset-0 z-0">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full blur-[140px]" style="background:rgba(239,35,60,0.06);"></div>
+    <div class="grid-bg absolute inset-0"></div>
+  </div>
+  <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 border border-white/10 bg-white/5 backdrop-blur-sm text-xs font-semibold text-red-200 tracking-wide">
+      <span class="live-dot"></span>
+      <span>Updated June 2026 — Step-by-step GitHub playlist guide</span>
+    </div>
+    <h1 class="hero-title gradient-text font-extrabold leading-[1.1] mb-6" style="font-size:4rem;">
+      Airtel IPTV M3U Playlist<br><span class="accent" style="-webkit-text-fill-color:#ef233c;">GitHub Setup Guide</span>
+    </h1>
+    <p class="text-zinc-400 text-xl max-w-3xl mx-auto mb-8 leading-relaxed">
+      Complete guide to finding and using Airtel IPTV M3U playlists from GitHub. Community scripts, unofficial generators, and legal alternatives for Indian viewers.
+    </p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="#steps" class="btn-primary text-base" style="padding:16px 40px;">Jump to Steps</a>
+      <a href="#order" class="btn-outline text-base">Premium IPTV for India</a>
+    </div>
+  </div>
+  <div class="relative z-10 w-full mt-20 border-y border-white/5 bg-white/[0.02] py-8">
+    <div class="max-w-lg mx-auto px-4 text-center">
+      <img src="assets/devices.webp" alt="Airtel IPTV M3U setup works on Firestick, Smart TV, Android" class="mx-auto w-full opacity-90 drop-shadow-[0_0_40px_rgba(239,35,60,0.15)]">
+    </div>
+  </div>
+</section>
+
+<!-- QUICK ANSWER -->
+<section id="about" class="py-16 px-4 border-y border-white/5 bg-white/[0.015]">
+  <div class="max-w-4xl mx-auto text-center">
+    <span class="section-label">What Is Airtel IPTV</span>
+    <h2 class="gradient-text text-3xl md:text-4xl font-extrabold mt-4 mb-6">About Airtel IPTV in India</h2>
+    <div class="card p-8 max-w-3xl mx-auto">
+      <p class="text-zinc-300 text-lg leading-relaxed mb-6">
+        Airtel IPTV is a <strong class="text-white">DTH and IPTV hybrid service</strong> provided by <strong class="accent">Bharti Airtel</strong> 
+        in India. It delivers live TV channels and on-demand content through a dedicated set-top box connected either via satellite (DTH) 
+        or broadband (IPTV).
+      </p>
+      <div class="p-5 border border-yellow-600/20 bg-yellow-600/5 rounded-xl">
+        <p class="text-yellow-300 text-sm font-semibold mb-2">Important Note</p>
+        <p class="text-yellow-200/80 text-sm leading-relaxed">
+          Airtel IPTV uses <strong class="text-white">proprietary middleware</strong> and a closed platform. It does <strong class="text-white">not</strong> 
+          natively support standard M3U playlists. The community-driven M3U solutions on GitHub are <strong class="text-white">unofficial</strong> 
+          and reverse-engineered — they may stop working at any time.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section id="steps" class="py-24 px-4 max-w-4xl mx-auto">
+  <div class="text-center mb-16">
+    <span class="section-label">Step by Step</span>
+    <h2 class="gradient-text text-4xl md:text-5xl font-extrabold mt-4">How to Find & Use Airtel IPTV M3U Playlists on GitHub</h2>
+    <p class="text-zinc-400 text-lg mt-4 max-w-2xl mx-auto">Follow these steps to locate community-maintained playlists and stream on your preferred IPTV player.</p>
+  </div>
+
+  <div class="space-y-8">
+    <!-- Step 1 -->
+    <div class="card p-7 flex gap-5 items-start">
+      <div class="step-num">1</div>
+      <div class="flex-1">
+        <h3 class="font-bold text-white text-xl mb-2">Search "airtel iptv m3u" on GitHub</h3>
+        <p class="text-zinc-400 leading-relaxed mb-4">Head to <a href="https://github.com" class="accent font-semibold hover:underline" target="_blank" rel="noopener">GitHub.com</a> and search for <code class="accent">airtel iptv m3u</code> or <code class="accent">airtel playlist</code>. Look for repositories with recent commits — they're more likely to have working links.</p>
+        <div class="bg-white/[0.03] border border-white/5 rounded-xl p-5 text-sm text-zinc-300 space-y-2">
+          <p><strong class="text-white">What to look for:</strong></p>
+          <p>• Repositories with <code class="accent">.m3u</code> or <code class="accent">.m3u8</code> files</p>
+          <p>• Updated within the last 3 months</p>
+          <p>• Clear README with instructions</p>
+          <p>• High star count or forks (community trust signal)</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="card p-7 flex gap-5 items-start">
+      <div class="step-num">2</div>
+      <div class="flex-1">
+        <h3 class="font-bold text-white text-xl mb-2">Clone or Download the Repository</h3>
+        <p class="text-zinc-400 leading-relaxed mb-4">Once you find a repo, download it to your computer. You can either clone it via Git or download as a ZIP.</p>
+        <div class="bg-white/[0.03] border border-white/5 rounded-xl p-5 text-sm text-zinc-300 space-y-2">
+          <p><strong class="text-white">Option A — Git clone:</strong></p>
+          <p><code class="accent">git clone https://github.com/username/repo.git</code></p>
+          <p class="mt-2"><strong class="text-white">Option B — Download ZIP:</strong></p>
+          <p>Click the green <strong class="text-white">Code</strong> button → <strong class="text-white">Download ZIP</strong> → extract to a folder</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="card p-7 flex gap-5 items-start">
+      <div class="step-num">3</div>
+      <div class="flex-1">
+        <h3 class="font-bold text-white text-xl mb-2">Extract the .m3u or .m3u8 File</h3>
+        <p class="text-zinc-400 leading-relaxed mb-4">Inside the repo, look for files ending in <code class="accent">.m3u</code> or <code class="accent">.m3u8</code>. These are your playlist files. You may also find a <code class="accent">playlist.m3u</code> or a folder named <code class="accent">output/</code> containing the generated playlists.</p>
+        <div class="bg-white/[0.03] border border-white/5 rounded-xl p-5 text-sm text-zinc-300 space-y-2">
+          <p><strong class="text-white">Tips:</strong></p>
+          <p>• Open the file in a text editor first to verify it contains valid M3U entries (lines starting with <code class="accent">#EXTINF:</code>)</p>
+          <p>• Some repos include Python or Node scripts that <em>generate</em> the M3U — run those to create the playlist</p>
+          <p>• If the playlist references local file paths, it won't work — look for HTTP stream URLs instead</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="card p-7 flex gap-5 items-start">
+      <div class="step-num">4</div>
+      <div class="flex-1">
+        <h3 class="font-bold text-white text-xl mb-2">Upload to Your IPTV Player</h3>
+        <p class="text-zinc-400 leading-relaxed mb-4">Transfer the M3U file to your streaming device and load it into a compatible IPTV player.</p>
+        <div class="bg-white/[0.03] border border-white/5 rounded-xl p-5 text-sm text-zinc-300 space-y-2">
+          <p><strong class="text-white">Recommended IPTV players for India:</strong></p>
+          <p>• <strong class="text-white">TiviMate</strong> — best for Android TV / Firestick</p>
+          <p>• <strong class="text-white">VLC for Android</strong> — free, open-source, works on all devices</p>
+          <p>• <strong class="text-white">IPTV Smarters Pro</strong> — popular choice with a clean UI</p>
+          <p>• <strong class="text-white">Kodi</strong> — full media center with PVR IPTV addon</p>
+          <p class="mt-2"><strong class="text-white">How to load:</strong> Open the player → find "Playlist" or "M3U" option → browse to the file → select it</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEGAL DISCLAIMER -->
+<section class="py-16 px-4 border-y border-white/5 bg-white/[0.015]">
+  <div class="max-w-4xl mx-auto text-center">
+    <span class="section-label">Legal Notice</span>
+    <h2 class="gradient-text text-3xl md:text-4xl font-extrabold mt-4 mb-6">Important Disclaimer</h2>
+    <div class="card p-8 max-w-3xl mx-auto">
+      <p class="text-zinc-300 text-lg leading-relaxed mb-4">
+        The GitHub playlists and scripts referenced in this guide are <strong class="text-white">community-created</strong> 
+        and <strong class="text-accent">not affiliated with Bharti Airtel</strong>. They may access content that is protected 
+        under Indian copyright law.
+      </p>
+      <p class="text-zinc-400 leading-relaxed">
+        This guide is for <strong class="text-white">educational and personal testing purposes only</strong>. 
+        Always verify the legality of streaming IPTV content in your jurisdiction. We strongly recommend using 
+        a <strong class="accent">legitimate paid IPTV service</strong> for reliable and legal access to Indian channels.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF CAROUSEL -->
+<section class="py-24 px-4 border-t border-white/5 overflow-hidden">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="section-label">Real Proof</span>
+      <h2 class="gradient-text text-4xl md:text-5xl font-extrabold mt-4">Customers Watching Live</h2>
+      <p class="text-zinc-400 text-lg mt-4 max-w-xl mx-auto">Real screenshots sent by our subscribers — unedited, straight from their screens.</p>
+    </div>
+  </div>
+  <div class="relative" style="mask-image:linear-gradient(to right,transparent 0%,black 8%,black 92%,transparent 100%);-webkit-mask-image:linear-gradient(to right,transparent 0%,black 8%,black 92%,transparent 100%);">
+    <div class="proof-track flex gap-5 w-max" id="proofTrack">
+      <div class="proof-slide cursor-pointer flex-shrink-0" onclick="openModal('assets/proof/IMG-20240222-WA0006.jpg')">
+        <img src="assets/proof/IMG-20240222-WA0006.jpg" alt="Customer proof screenshot 1" class="proof-img">
+        <div class="proof-overlay"><svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
+      </div>
+      <div class="proof-slide cursor-pointer flex-shrink-0" onclick="openModal('assets/proof/IMG-20240222-WA0007.jpg')">
+        <img src="assets/proof/IMG-20240222-WA0007.jpg" alt="Customer proof screenshot 2" class="proof-img">
+        <div class="proof-overlay"><svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
+      </div>
+      <div class="proof-slide cursor-pointer flex-shrink-0" onclick="openModal('assets/proof/IMG-20240222-WA0008.jpg')">
+        <img src="assets/proof/IMG-20240222-WA0008.jpg" alt="Customer proof screenshot 3" class="proof-img">
+        <div class="proof-overlay"><svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
+      </div>
+      <div class="proof-slide cursor-pointer flex-shrink-0" onclick="openModal('assets/proof/IMG-20240222-WA0009.jpg')">
+        <img src="assets/proof/IMG-20240222-WA0009.jpg" alt="Customer proof screenshot 4" class="proof-img">
+        <div class="proof-overlay"><svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
+      </div>
+      <div class="proof-slide cursor-pointer flex-shrink-0" onclick="openModal('assets/proof/IMG-20240222-WA0010.jpg')">
+        <img src="assets/proof/IMG-20240222-WA0010.jpg" alt="Customer proof screenshot 5" class="proof-img">
+        <div class="proof-overlay"><svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
+      </div>
+      <div class="proof-slide cursor-pointer flex-shrink-0" onclick="openModal('assets/proof/IMG-20240222-WA0011.jpg')">
+        <img src="assets/proof/IMG-20240222-WA0011.jpg" alt="Customer proof screenshot 6" class="proof-img">
+        <div class="proof-overlay"><svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
+      </div>
+      <div class="proof-slide cursor-pointer flex-shrink-0" onclick="openModal('assets/proof/IMG-20240222-WA0012.jpg')">
+        <img src="assets/proof/IMG-20240222-WA0012.jpg" alt="Customer proof screenshot 7" class="proof-img">
+        <div class="proof-overlay"><svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
+      </div>
+      <div class="proof-slide cursor-pointer flex-shrink-0" onclick="openModal('assets/proof/IMG-20240222-WA0013.jpg')">
+        <img src="assets/proof/IMG-20240222-WA0013.jpg" alt="Customer proof screenshot 8" class="proof-img">
+        <div class="proof-overlay"><svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
+      </div>
+      <div class="proof-slide cursor-pointer flex-shrink-0" onclick="openModal('assets/proof/IMG-20240222-WA0015.jpg')">
+        <img src="assets/proof/IMG-20240222-WA0015.jpg" alt="Customer proof screenshot 9" class="proof-img">
+        <div class="proof-overlay"><svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div>
+      </div>
+      <div class="proof-slide cursor-pointer flex-shrink-0" onclick="openModal('assets/proof/IMG-20240222-WA0006.jpg')"><img src="assets/proof/IMG-20240222-WA0006.jpg" alt="" class="proof-img"><div class="proof-overlay"><svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
+      <div class="proof-slide cursor-pointer flex-shrink-0" onclick="openModal('assets/proof/IMG-20240222-WA0007.jpg')"><img src="assets/proof/IMG-20240222-WA0007.jpg" alt="" class="proof-img"><div class="proof-overlay"><svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
+      <div class="proof-slide cursor-pointer flex-shrink-0" onclick="openModal('assets/proof/IMG-20240222-WA0008.jpg')"><img src="assets/proof/IMG-20240222-WA0008.jpg" alt="" class="proof-img"><div class="proof-overlay"><svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
+      <div class="proof-slide cursor-pointer flex-shrink-0" onclick="openModal('assets/proof/IMG-20240222-WA0009.jpg')"><img src="assets/proof/IMG-20240222-WA0009.jpg" alt="" class="proof-img"><div class="proof-overlay"><svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
+      <div class="proof-slide cursor-pointer flex-shrink-0" onclick="openModal('assets/proof/IMG-20240222-WA0010.jpg')"><img src="assets/proof/IMG-20240222-WA0010.jpg" alt="" class="proof-img"><div class="proof-overlay"><svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
+      <div class="proof-slide cursor-pointer flex-shrink-0" onclick="openModal('assets/proof/IMG-20240222-WA0011.jpg')"><img src="assets/proof/IMG-20240222-WA0011.jpg" alt="" class="proof-img"><div class="proof-overlay"><svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
+      <div class="proof-slide cursor-pointer flex-shrink-0" onclick="openModal('assets/proof/IMG-20240222-WA0012.jpg')"><img src="assets/proof/IMG-20240222-WA0012.jpg" alt="" class="proof-img"><div class="proof-overlay"><svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
+      <div class="proof-slide cursor-pointer flex-shrink-0" onclick="openModal('assets/proof/IMG-20240222-WA0013.jpg')"><img src="assets/proof/IMG-20240222-WA0013.jpg" alt="" class="proof-img"><div class="proof-overlay"><svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
+      <div class="proof-slide cursor-pointer flex-shrink-0" onclick="openModal('assets/proof/IMG-20240222-WA0015.jpg')"><img src="assets/proof/IMG-20240222-WA0015.jpg" alt="" class="proof-img"><div class="proof-overlay"><svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF MODAL -->
+<div id="proofModal" onclick="closeModal()" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,0.75);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);align-items:center;justify-content:center;padding:24px;">
+  <div onclick="event.stopPropagation()" style="position:relative;max-width:480px;width:100%;margin:auto;">
+    <img id="modalImg" src="" alt="Proof screenshot" style="width:100%;border-radius:16px;box-shadow:0 32px 80px rgba(0,0,0,0.7);border:1px solid rgba(255,255,255,0.1);">
+    <button onclick="closeModal()" style="position:absolute;top:-14px;right:-14px;width:36px;height:36px;background:#ef233c;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;color:white;font-weight:bold;line-height:1;">✕</button>
+  </div>
+</div>
+
+<style>
+  .proof-track { animation: proofScroll 30s linear infinite; }
+  .proof-track:hover { animation-play-state: paused; }
+  @keyframes proofScroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .proof-slide { position:relative; width:200px; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,0.08); }
+  .proof-img { width:200px; height:340px; object-fit:cover; display:block; transition:transform 0.3s; }
+  .proof-slide:hover .proof-img { transform:scale(1.04); }
+  .proof-overlay { position:absolute;inset:0;background:rgba(0,0,0,0);display:flex;align-items:center;justify-content:center;transition:background 0.25s;opacity:0; }
+  .proof-slide:hover .proof-overlay { background:rgba(0,0,0,0.45);opacity:1; }
+  #proofModal { display:none; }
+  #proofModal.open { display:flex !important; }
+</style>
+
+<!-- FAQ -->
+<section id="faq" class="py-24 px-4 max-w-4xl mx-auto">
+  <div class="text-center mb-16">
+    <span class="section-label">FAQ</span>
+    <h2 class="gradient-text text-4xl font-extrabold mt-4">Airtel IPTV M3U FAQ</h2>
+  </div>
+  <div class="space-y-2" id="faq-container">
+    <div class="faq-item card px-6 py-5 cursor-pointer" onclick="toggleFaq(this)">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-white">Does Airtel IPTV officially support M3U playlists?</span>
+        <span class="faq-icon accent font-bold text-xl">+</span>
+      </div>
+      <div class="faq-answer mt-3 text-zinc-400 text-sm leading-relaxed">
+        No. Airtel IPTV uses proprietary middleware and a closed platform. It does not natively support M3U playlists. The GitHub playlists are community-created and unofficial.
+      </div>
+    </div>
+    <div class="faq-item card px-6 py-5 cursor-pointer" onclick="toggleFaq(this)">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-white">Are GitHub M3U playlists for Airtel IPTV legal?</span>
+        <span class="faq-icon accent font-bold text-xl">+</span>
+      </div>
+      <div class="faq-answer mt-3 text-zinc-400 text-sm leading-relaxed">
+        These playlists may access content protected by copyright. They are intended for personal testing and educational use only. Always verify streaming legality in your jurisdiction.
+      </div>
+    </div>
+    <div class="faq-item card px-6 py-5 cursor-pointer" onclick="toggleFaq(this)">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-white">Which IPTV player works best with Airtel M3U playlists?</span>
+        <span class="faq-icon accent font-bold text-xl">+</span>
+      </div>
+      <div class="faq-answer mt-3 text-zinc-400 text-sm leading-relaxed">
+        TiviMate on Android TV/Firestick, VLC for Android, IPTV Smarters Pro, and Kodi with the PVR addon are all solid choices. TiviMate is the most popular for a TV-friendly experience.
+      </div>
+    </div>
+    <div class="faq-item card px-6 py-5 cursor-pointer" onclick="toggleFaq(this)">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-white">How often are GitHub Airtel playlists updated?</span>
+        <span class="faq-icon accent font-bold text-xl">+</span>
+      </div>
+      <div class="faq-answer mt-3 text-zinc-400 text-sm leading-relaxed">
+        It varies by repository. Some are updated weekly, others may be abandoned. Always check the last commit date before relying on a playlist. Repos updated within the last 3 months are safest.
+      </div>
+    </div>
+    <div class="faq-item card px-6 py-5 cursor-pointer" onclick="toggleFaq(this)">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-white">Can I use Airtel IPTV M3U playlists on my Firestick?</span>
+        <span class="faq-icon accent font-bold text-xl">+</span>
+      </div>
+      <div class="faq-answer mt-3 text-zinc-400 text-sm leading-relaxed">
+        Yes. Download the M3U file to your computer, transfer it to your Firestick via Send Files to TV or a USB drive, then open it in TiviMate or VLC. Some players also support HTTP URLs if the playlist is hosted online.
+      </div>
+    </div>
+    <div class="faq-item card px-6 py-5 cursor-pointer" onclick="toggleFaq(this)">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-white">What's better — GitHub playlists or a premium IPTV subscription?</span>
+        <span class="faq-icon accent font-bold text-xl">+</span>
+      </div>
+      <div class="faq-answer mt-3 text-zinc-400 text-sm leading-relaxed">
+        A premium IPTV subscription is far more reliable. GitHub playlists are free but often break, have poor quality, or get taken down. Premium services offer stable streams, catch-up TV, EPG, and customer support.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER / CTA -->
+<section id="order" class="py-24 px-4 border-t border-white/5">
+  <div class="max-w-2xl mx-auto text-center">
+    <span class="section-label">Premium Alternative</span>
+    <h2 class="gradient-text text-4xl md:text-5xl font-extrabold mt-4 mb-6">Skip the GitHub Hassle — Get Premium IPTV That Just Works</h2>
+    <p class="text-zinc-400 text-lg mb-10 max-w-xl mx-auto">Reliable IPTV service with Indian channels, catch-up TV, and full EPG support. Start with a free 24-hour trial — no GitHub digging required.</p>
+    <div class="card p-10 md:p-14 flex flex-col items-center gap-7">
+      <div class="relative flex items-center justify-center" style="width:96px;height:96px;">
+        <span class="wa-ring"></span>
+        <span class="wa-ring" style="animation-delay:0.8s;"></span>
+        <div style="width:76px;height:76px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;box-shadow:0 8px 32px rgba(37,211,102,0.4);">
+          <svg width="42" height="42" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.826.737 5.48 2.027 7.782L0 32l8.418-2.006A15.938 15.938 0 0016 32c8.836 0 16-7.163 16-16S24.836 0 16 0z" fill="white"/><path d="M23.676 19.926c-.34-.17-2.015-1.002-2.328-1.116-.313-.113-.54-.17-.768.17-.228.34-.883 1.116-1.082 1.346-.2.228-.398.255-.738.085-.34-.17-1.435-.532-2.734-1.697-1.01-.907-1.692-2.027-1.89-2.367-.198-.34-.02-.523.15-.692.153-.152.34-.397.51-.595.17-.198.227-.34.34-.567.114-.227.057-.425-.028-.595-.085-.17-.768-1.866-1.053-2.555-.277-.672-.56-.58-.768-.59-.2-.01-.425-.01-.652-.01s-.595.085-.908.425c-.312.34-1.194 1.165-1.194 2.84 0 1.675 1.223 3.293 1.393 3.52.17.228 2.407 3.68 5.833 5.159.815.353 1.451.563 1.947.72.818.26 1.563.223 2.151.135.656-.097 2.015-.824 2.3-1.619.284-.795.284-1.477.198-1.618-.085-.142-.313-.227-.652-.397z" fill="#25D366"/></svg>
+        </div>
+      </div>
+      <div>
+        <p class="text-white font-bold text-xl mb-2">Chat with us directly on WhatsApp</p>
+        <p class="text-zinc-400 text-sm">We'll set up your free 24h trial — no forms, no waiting</p>
+      </div>
+      <a href="https://wa.me/21623179016?text=Hi!%20I%27d%20like%20to%20start%20my%20free%2024-hour%20IPTV%20trial%20%F0%9F%99%8F" class="wa-btn" target="_blank" rel="noopener">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.826.737 5.48 2.027 7.782L0 32l8.418-2.006A15.938 15.938 0 0016 32c8.836 0 16-7.163 16-16S24.836 0 16 0z" fill="white"/><path d="M23.676 19.926c-.34-.17-2.015-1.002-2.328-1.116-.313-.113-.54-.17-.768.17-.228.34-.883 1.116-1.082 1.346-.2.228-.398.255-.738.085-.34-.17-1.435-.532-2.734-1.697-1.01-.907-1.692-2.027-1.89-2.367-.198-.34-.02-.523.15-.692.153-.152.34-.397.51-.595.17-.198.227-.34.34-.567.114-.227.057-.425-.028-.595-.085-.17-.768-1.866-1.053-2.555-.277-.672-.56-.58-.768-.59-.2-.01-.425-.01-.652-.01s-.595.085-.908.425c-.312.34-1.194 1.165-1.194 2.84 0 1.675 1.223 3.293 1.393 3.52.17.228 2.407 3.68 5.833 5.159.815.353 1.451.563 1.947.72.818.26 1.563.223 2.151.135.656-.097 2.015-.824 2.3-1.619.284-.795.284-1.477.198-1.618-.085-.142-.313-.227-.652-.397z" fill="#25D366"/></svg>
+        Start My Free Trial on WhatsApp
+      </a>
+      <p class="text-zinc-500 text-sm">+216 23 179 016 &nbsp;·&nbsp; Available 24/7</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-12 px-4 border-t border-white/5">
+  <div class="max-w-7xl mx-auto">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded-md bg-red-600 flex items-center justify-center">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2H6v2h12v-2h-2v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg>
+      </div>
+      <span class="font-bold">Airtel<span class="accent">IPTV</span></span>
+      <span class="text-zinc-600 text-sm ml-2">- Airtel IPTV M3U Guide</span>
+    </div>
+    <div class="flex gap-6 text-zinc-500 text-sm">
+      <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+      <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+      <a href="#" class="hover:text-white transition-colors">Contact</a>
+      <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+    </div>
+  </div>
+  <p class="text-zinc-700 text-xs text-center mt-8">2026 Airtel IPTV M3U Guide. This guide is for educational and informational purposes. Airtel is a trademark of Bharti Airtel Ltd. Always verify local regulations regarding IPTV in your country.</p>
+</div>
+</footer>
+
+<script>
+  function openModal(src) {
+    document.getElementById('modalImg').src = src;
+    document.getElementById('proofModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('proofModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
+  function toggleFaq(item) {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>

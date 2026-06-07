@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://best-iptv-sub.github.io/airtel-iptv-m3u-playlist-github-setup-guide/sitemap.xml
